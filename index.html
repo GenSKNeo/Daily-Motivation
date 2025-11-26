@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Motivation Hub - 励志中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: white;
+      font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
+      min-height: 100vh;
+      padding: 40px 20px;
+      transition: all 0.3s ease;
+    }
+
+    .language-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+    }
+
+    .toggle-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+      padding-top: 20px;
+    }
+
+    .header h1 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      background: linear-gradient(to right, #ff7e5f, #feb47b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+      color: #b8c2cc;
+    }
+
+    .posters-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .poster {
+      background: rgba(25, 25, 35, 0.8);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .poster:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .motivation-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-bottom: 5px solid;
+    }
+
+    .poster-content {
+      padding: 25px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .poster h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .poster p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: #e2e8f0;
+    }
+
+    .quote {
+      font-style: italic;
+      border-left: 3px solid;
+      padding-left: 15px;
+      margin: 15px 0;
+    }
+
+    .author {
+      text-align: right;
+      font-weight: 600;
+      margin-top: 15px;
+      color: #feb47b;
+    }
+
+    /* Language-specific styling */
+    .chinese {
+      display: none;
+    }
+
+    .language-zh .chinese {
+      display: block;
+    }
+
+    .language-zh .english {
+      display: none;
+    }
+
+    /* Individual poster styling */
+    .poster:nth-child(1) .motivation-img {
+      border-color: #ff7e5f;
+    }
+    .poster:nth-child(1) h2 {
+      color: #ff7e5f;
+    }
+    .poster:nth-child(1) .quote {
+      border-color: #ff7e5f;
+    }
+
+    .poster:nth-child(2) .motivation-img {
+      border-color: #4ecdc4;
+    }
+    .poster:nth-child(2) h2 {
+      color: #4ecdc4;
+    }
+    .poster:nth-child(2) .quote {
+      border-color: #4ecdc4;
+    }
+
+    .poster:nth-child(3) .motivation-img {
+      border-color: #ffb347;
+    }
+    .poster:nth-child(3) h2 {
+      color: #ffb347;
+    }
+    .poster:nth-child(3) .quote {
+      border-color: #ffb347;
+    }
+
+    .poster:nth-child(4) .motivation-img {
+      border-color: #a166ab;
+    }
+    .poster:nth-child(4) h2 {
+      color: #a166ab;
+    }
+    .poster:nth-child(4) .quote {
+      border-color: #a166ab;
+    }
+
+    .poster:nth-child(5) .motivation-img {
+      border-color: #6a82fb;
+    }
+    .poster:nth-child(5) h2 {
+      color: #6a82fb;
+    }
+    .poster:nth-child(5) .quote {
+      border-color: #6a82fb;
+    }
+
+    .poster:nth-child(6) .motivation-img {
+      border-color: #38ef7d;
+    }
+    .poster:nth-child(6) h2 {
+      color: #38ef7d;
+    }
+    .poster:nth-child(6) .quote {
+      border-color: #38ef7d;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 20px;
+      color: #b8c2cc;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .posters-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .language-toggle {
+        position: static;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="language-en">
+  <div class="language-toggle">
+    <button class="toggle-btn" id="languageSwitch">中文 / Chinese</button>
+  </div>
+
+  <div class="header">
+    <h1 class="english">Daily Motivation</h1>
+    <h1 class="chinese">每日励志</h1>
+    <p class="english">Fuel your journey with these powerful reminders</p>
+    <p class="chinese">用这些有力的提醒为你的旅程加油</p>
+  </div>
+
+  <div class="posters-container">
+    <!-- Poster 1 -->
+    <div class="poster">
+      <img class="motivation-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80" alt="Person looking at mountains" />
+      <div class="poster-content">
+        <h2 class="english">Embrace The Journey</h2>
+        <h2 class="chinese">拥抱旅程</h2>
+        <p class="english">Success is not a destination, but the road you're traveling on. Every step forward is progress, no matter how small.</p>
+        <p class="chinese">成功不是目的地，而是你正在走的道路。每一步前进都是进步，无论多么微小。</p>
+        <p class="quote english">"The only impossible journey is the one you never begin."</p>
+        <p class="quote chinese">"唯一不可能的旅程是你从未开始的旅程。"</p>
+        <p class="author english">- Tony Robbins</p>
+        <p class="author chinese">- 托尼·罗宾斯</p>
+      </div>
+    </div>
+
+    <!-- Poster 2 -->
+    <div class="poster">
+      <img class="motivation-img" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80" alt="Sunrise over mountains" />
+      <div class="poster-content">
+        <h2 class="english">New Beginnings</h2>
+        <h2 class="chinese">新的开始</h2>
+        <p class="english">Each sunrise brings new opportunities. Yesterday's failures don't define today's potential.</p>
+        <p class="chinese">每一次日出都带来新的机会。昨天的失败不能定义今天的潜力。</p>
+        <p class="quote english">"Every day is a chance to begin again."</p>
+        <p class="quote chinese">"每一天都是重新开始的机会。"</p>
+        <p class="author english">- Catherine Pulsifer</p>
+        <p class="author chinese">- 凯瑟琳·普尔西弗</p>
+      </div>
+    </div>
+
+    <!-- Poster 3 -->
+    <div class="poster">
+      <img class="motivation-img" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80" alt="Person climbing mountain" />
+      <div class="poster-content">
+        <h2 class="english">Overcome Challenges</h2>
+        <h2 class="chinese">克服挑战</h2>
+        <p class="english">The obstacles in your path are not barriers, but stepping stones to your growth and resilience.</p>
+        <p class="chinese">你道路上的障碍不是阻碍，而是通往成长和韧性的垫脚石。</p>
+        <p class="quote english">"The harder the struggle, the more glorious the triumph."</p>
+        <p class="quote chinese">"斗争越艰难，胜利就越光荣。"</p>
+        <p class="author english">- Unknown</p>
+        <p class="author chinese">- 无名氏</p>
+      </div>
+    </div>
+
+    <!-- Poster 4 -->
+    <div class="poster">
+      <img class="motivation-img" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80" alt="Person meditating" />
+      <div class="poster-content">
+        <h2 class="english">Find Your Center</h2>
+        <h2 class="chinese">找到你的中心</h2>
+        <p class="english">In the chaos of life, remember to pause and reconnect with your inner strength and purpose.</p>
+        <p class="chinese">在生活的混乱中，记得停下来，重新连接你内心的力量和目标。</p>
+        <p class="quote english">"Peace comes from within. Do not seek it without."</p>
+        <p class="quote chinese">"平静来自内心。不要向外寻求。"</p>
+        <p class="author english">- Buddha</p>
+        <p class="author chinese">- 佛陀</p>
+      </div>
+    </div>
+
+    <!-- Poster 5 -->
+    <div class="poster">
+      <img class="motivation-img" src="https://images.unsplash.com/photo-1536922246289-88c42f957773?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80" alt="Bicyclist on road" />
+      <div class="poster-content">
+        <h2 class="english">Keep Moving Forward</h2>
+        <h2 class="chinese">继续前进</h2>
+        <p class="english">Progress happens one step at a time. Consistency beats intensity in the long run.</p>
+        <p class="chinese">进步是一步一步发生的。从长远来看，持续性胜过强度。</p>
+        <p class="quote english">"It does not matter how slowly you go as long as you do not stop."</p>
+        <p class="quote chinese">"重要的不是你走得多慢，而是你不要停下来。"</p>
+        <p class="author english">- Confucius</p>
+        <p class="author chinese">- 孔子</p>
+      </div>
+    </div>
+
+    <!-- Poster 6 -->
+    <div class="poster">
+      <img class="motivation-img" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80" alt="Person reaching summit" />
+      <div class="poster-content">
+        <h2 class="english">Achieve Your Dreams</h2>
+        <h2 class="chinese">实现你的梦想</h2>
+        <p class="english">Your biggest dreams are achievable with persistence, courage, and belief in yourself.</p>
+        <p class="chinese">通过坚持、勇气和自信，你最大的梦想是可以实现的。</p>
+        <p class="quote english">"The future belongs to those who believe in the beauty of their dreams."</p>
+        <p class="quote chinese">"未来属于那些相信自己梦想之美的人。"</p>
+        <p class="author english">- Eleanor Roosevelt</p>
+        <p class="author chinese">- 埃莉诺·罗斯福</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p class="english">Stay motivated and keep pushing forward. Your potential is limitless.</p>
+    <p class="chinese">保持动力，继续前进。你的潜力是无限的。</p>
+    <p class="english">© 2023 Motivation Hub</p>
+    <p class="chinese">© 2023 励志中心</p>
+  </div>
+
+  <script>
+    document.getElementById('languageSwitch').addEventListener('click', function() {
+      const body = document.body;
+      const button = document.getElementById('languageSwitch');
+      
+      if (body.classList.contains('language-en')) {
+        body.classList.remove('language-en');
+        body.classList.add('language-zh');
+        button.textContent = 'English / 英语';
+      } else {
+        body.classList.remove('language-zh');
+        body.classList.add('language-en');
+        button.textContent = '中文 / Chinese';
+      }
+    });
+  </script>
+</body>
+</html>
